@@ -193,9 +193,27 @@
             transition: opacity 1.5s cubic-bezier(0.25, 1, 0.5, 1), transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
         }
 
+        .scroll-down-gif {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            width: 48px; 
+            height: auto;
+            opacity: 0;
+            transition: opacity 2s ease; 
+            pointer-events: none;
+        }
+
         .intro-complete .cover-design-img {
             opacity: 1;
             transform: scale(1);
+        }
+
+        .intro-complete .scroll-down-gif {
+            opacity: 0.41; 
+            transition-delay: 2s; 
         }
 
         /* SECCIÓN 2: Nuestra Historia */
@@ -446,7 +464,7 @@
             opacity: 0.8;
         }
 
-        /* --- SECCIÓN MENÚ CON ANIMACIÓN DE ESCRITURA CORREGIDA --- */
+        /* --- SECCIÓN MENÚ --- */
         .section-menu {
             background-color: var(--bg-dark-brown);
             padding: 25px 20px 50px 20px; 
@@ -473,20 +491,18 @@
             color: var(--text-light);
             overflow: hidden;
             white-space: nowrap;
-            border-right: 0.15em solid transparent; /* Cursor */
+            border-right: 0.15em solid transparent; 
             width: 0;
             display: inline-block;
             letter-spacing: 1.5px;
         }
 
-        /* Se activa automáticamente al hacer scroll */
         .menu-subtitle-wrapper.animated .typewriter-text {
             animation: 
                 typing 2s steps(15, end) 0.6s forwards, 
                 blink-caret .8s step-end infinite;
         }
 
-        /* Animaciones ajustadas exactamente a los 15 caracteres de "Próximamente..." */
         @keyframes typing {
             from { width: 0; }
             to { width: 15ch; } 
@@ -690,6 +706,9 @@
         <div class="cover-content">
             <img class="cover-design-img" src="Letras_inicio.png" alt="Daniel & Leslye are getting married">
         </div>
+
+        <!-- Indicador visual para deslizar hacia abajo -->
+        <img src="bajar.gif" class="scroll-down-gif" alt="Deslizar para continuar">
     </section>
 
     <section class="section-history">
@@ -788,6 +807,7 @@
         </div>
     </section>
 
+    <!-- SECCIÓN MENÚ CON EFECTO MÁQUINA DE ESCRIBIR -->
     <section class="section-menu">
         <h2 class="script-font menu-title anim-fade-up">Menú</h2>
         <div class="menu-subtitle-wrapper anim-fade-up delay-1">
@@ -810,7 +830,7 @@
             <p class="info-text anim-fade-up">La ceremonia y el aperitivo serán al aire libre para disfrutar del atardecer en el jardín. Después, pasaremos al salón interior para disfrutar del banquete.</p>
             
             <p class="info-heading anim-fade-up">Dress Code</p>
-            <p class="info-text anim-fade-up">Ven con tu estilo favorito, recomendamos tejidos frescos y colores alegres ya que armonizan precioso con el entorno. En esta ocasión el blanco y derivados están reservados para la novia.</p>
+            <p class="info-text anim-fade-up">Ven con tu estilo más elegante, recomendamos tejidos frescos y colores alegres ya que armonizan precioso con el entorno. En esta ocasión el blanco y derivados están reservados para la novia.</p>
             
             <p class="info-heading anim-fade-up">Parking y Accesos</p>
             <p class="info-text anim-fade-up">La finca dispone de parking gratuito y vigilado dentro del mismo recinto para todos los asistentes. Si vienes sin coche, avísanos y te ayudaremos.</p>
@@ -927,7 +947,6 @@
         if (btnAbrirTally) {
             btnAbrirTally.addEventListener('click', () => {
                 if (typeof Tally !== 'undefined') {
-                    // ID del formulario actualizado
                     Tally.openPopup('J9MzZ7', {
                         layout: 'modal', 
                         alignItems: 'center', 
